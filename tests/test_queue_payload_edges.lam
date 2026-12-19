@@ -97,14 +97,7 @@ func main() {
         job: QueuedJob = q.get(id)?
         nested: str = Json.encode(job.payload.nested)?
         name: str = job.payload.name
-        # WORKAROUND (lamc 4.14.0 bug, /tmp/lam-pkg-compiler-bugs/
-        # json_member_comprehension.lam): a comprehension over a json member
-        # does not build; loop instead.
-        tags: list[str] = []
-        for t in job.payload.tags {
-            tag: str = t
-            tags.append(tag)
-        }
+        tags: list[str] = [t for t in job.payload.tags]
         print(f"unicode payload: {name} [{' '.join(tags)}] {nested}")
         _ = q.cancel(id)?
         big: str = "x" * 200000

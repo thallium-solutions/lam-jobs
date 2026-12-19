@@ -2,6 +2,14 @@
 
 All notable changes to `@lam/jobs` are documented in this file.
 
+## [1.1.0] - 2026-12-19
+
+### Changed
+
+- Requires `lamc` 5.0 (`[compatibility] lamc = ">=5.0, <6"`): the compiler
+  written in Lammergeier. No API change. The test runner checks the same
+  range.
+
 ## [1.0.3] - 2026-11-14
 
 ### Tests

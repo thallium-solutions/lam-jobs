@@ -39,7 +39,7 @@ built only on PostgreSQL features: row locks, `ON CONFLICT`,
 
 ## Requirements
 
-- `lamc` 3.0 or newer (`>=3.0, <5`).
+- `lamc` 5.0 or newer (`>=5.0, <6`).
 - PostgreSQL 12 or newer (tested with 16). Other `lamdb` drivers are refused
   with `JobsConfigError`.
 - No Go modules beyond those already linked by the standard library: the
@@ -52,13 +52,13 @@ Add the dependency to your `lamlib.toml`:
 
 ```toml
 [dependencies]
-"@lam/jobs" = { git = "https://github.com/thallium-solutions/lam-jobs.git", ref = "1.0.3" }
+"@lam/jobs" = { git = "https://github.com/thallium-solutions/lam-jobs.git", ref = "1.1.0" }
 ```
 
 or install it directly:
 
 ```bash
-lamc install https://github.com/thallium-solutions/lam-jobs.git@1.0.3
+lamc install https://github.com/thallium-solutions/lam-jobs.git@1.1.0
 ```
 
 and import what you need:
@@ -486,7 +486,7 @@ python3 tests/run_lamjobs_tests.py --verbose
 sh test-services.sh --stop
 ```
 
-The runner needs `lamc >= 3.0.0` on `PATH`, stages this checkout as
+The runner needs `lamc >= 5.0.0` on `PATH`, stages this checkout as
 `extlibs/@lam/jobs` in a temporary tree (the installed-package boundary),
 compiles every `tests/test_*.lam` without caches and compares its output
 with the `# expect:` lines. Tests marked `# requires: database` are reported
